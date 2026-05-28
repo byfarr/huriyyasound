@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HuriyyaSound – Musik & Kebebasan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=Noto+Kufi+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --green:#1e8a4e;
+  --green-light:#2da65f;
+  --green-pale:#d6f0e0;
+  --green-dim:#0f3d24;
+  --red:#c0392b;
+  --black:#111;
+  --black2:#1e1e1e;
+  --white:#f7f7f5;
+  --gray:#e5e5e0;
+  --gray2:#c8c8c0;
+  --muted:#888;
+  --card:#ffffff;
+  --font:'Sora',sans-serif;
+}
+body{font-family:var(--font);background:var(--white);color:var(--black);min-height:100vh;display:flex;flex-direction:column;}
+a{text-decoration:none;color:inherit;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--gray);}
+::-webkit-scrollbar-thumb{background:var(--green-light);border-radius:4px;}
+
+/* NAVBAR */
+nav{
+  background:var(--black);display:flex;align-items:center;
+  justify-content:space-between;padding:0 32px;height:62px;
+  position:sticky;top:0;z-index:100;
+  border-bottom:1px solid #2a2a2a;
+}
+.nav-logo{display:flex;align-items:center;gap:10px;}
+.flag-mini{width:24px;height:16px;border-radius:2px;overflow:hidden;position:relative;flex-shrink:0;}
+.flag-mini .s{position:absolute;left:0;right:0;}
+.flag-mini .s1{top:0;height:33.3%;background:#111;border-bottom:1px solid #333;}
+.flag-mini .s2{top:33.3%;height:33.4%;background:#f0f0f0;}
+.flag-mini .s3{bottom:0;height:33.3%;background:var(--green-light);}
+.flag-mini .tri{position:absolute;top:0;left:0;width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:11px solid var(--red);}
+.logo-name{color:#fff;font-size:16px;font-weight:600;letter-spacing:0.5px;}
+.logo-name span{color:var(--green-light);}
+.nav-search{display:flex;align-items:center;gap:8px;background:#2a2a2a;border:1px solid #333;border-radius:24px;padding:7px 16px;width:280px;}
+.nav-search svg{width:14px;height:14px;stroke:#888;flex-shrink:0;}
+.nav-search input{background:transparent;border:none;outline:none;color:#fff;font-family:var(--font);font-size:13px;width:100%;}
+.nav-search input::placeholder{color:#666;}
+.nav-actions{display:flex;align-items:center;gap:12px;}
+.nav-link{color:#aaa;font-size:13px;cursor:pointer;padding:4px 8px;border-radius:6px;transition:color .2s;}
+.nav-link:hover{color:#fff;}
+.btn-masuk{background:var(--green-light);color:#fff;border:none;border-radius:24px;padding:7px 20px;font-size:13px;font-family:var(--font);cursor:pointer;font-weight:500;}
+
+/* HERO */
+.hero{
+  background:var(--black);padding:48px 32px 40px;
+  position:relative;overflow:hidden;
+}
+.hero-stripes{position:absolute;top:0;left:0;right:0;height:4px;display:flex;}
+.hero-stripes div{flex:1;}
+.hero-stripes .hs-b{background:#111;}
+.hero-stripes .hs-w{background:#eee;}
+.hero-stripes .hs-g{background:var(--green-light);}
+.hero-bg-text{position:absolute;right:-20px;bottom:-40px;font-size:220px;line-height:1;color:#fff;opacity:.03;font-weight:700;pointer-events:none;user-select:none;font-family:'Noto Kufi Arabic';}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(30,138,78,.15);border:1px solid rgba(45,166,95,.4);border-radius:20px;padding:4px 14px;margin-bottom:16px;}
+.hero-tag span{color:#7ed4a4;font-size:12px;font-weight:500;}
+.hero h1{color:#fff;font-size:36px;font-weight:600;line-height:1.25;margin-bottom:10px;}
+.hero h1 em{color:var(--green-light);font-style:normal;}
+.hero p{color:#888;font-size:14px;line-height:1.7;max-width:520px;margin-bottom:24px;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-hero-primary{background:var(--green-light);color:#fff;border:none;border-radius:28px;padding:11px 26px;font-size:14px;font-family:var(--font);font-weight:500;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .2s;}
+.btn-hero-primary:hover{background:#23943f;}
+.btn-hero-secondary{background:transparent;color:#ccc;border:1px solid rgba(255,255,255,.2);border-radius:28px;padding:11px 26px;font-size:14px;font-family:var(--font);cursor:pointer;transition:border-color .2s;}
+.btn-hero-secondary:hover{border-color:var(--green-light);color:#fff;}
+.palestine-badge{position:absolute;right:32px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:.8;}
+.palestine-badge .flag-large{width:60px;height:40px;border-radius:4px;overflow:hidden;position:relative;}
+.flag-large .fl-s{position:absolute;left:0;right:0;}
+.flag-large .fl-s1{top:0;height:33.3%;background:#111;}
+.flag-large .fl-s2{top:33.3%;height:33.4%;background:#f5f5f5;}
+.flag-large .fl-s3{bottom:0;height:33.3%;background:var(--green-light);}
+.flag-large .fl-tri{position:absolute;top:0;left:0;width:0;height:0;border-top:20px solid transparent;border-bottom:20px solid transparent;border-left:26px solid var(--red);}
+.palestine-badge span{color:#7ed4a4;font-size:11px;font-weight:500;}
+
+/* MAIN */
+.main-wrap{display:flex;flex:1;overflow:hidden;}
+
+/* SIDEBAR */
+.sidebar{width:240px;background:#f2f2ef;border-right:1px solid #e0e0d8;flex-shrink:0;display:flex;flex-direction:column;overflow-y:auto;}
+.sidebar-inner{padding:20px 16px;flex:1;}
+.sb-section{margin-bottom:24px;}
+.sb-title{font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:1px;padding:0 10px;margin-bottom:8px;}
+.sb-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;cursor:pointer;color:#333;font-size:13px;font-weight:400;transition:background .15s;margin-bottom:2px;}
+.sb-item svg{width:17px;height:17px;stroke:#666;flex-shrink:0;transition:stroke .15s;}
+.sb-item:hover,.sb-item.active{background:var(--green-pale);color:var(--green);}
+.sb-item:hover svg,.sb-item.active svg{stroke:var(--green);}
+.sb-playlist{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;margin-bottom:2px;transition:background .15s;}
+.sb-playlist:hover{background:var(--green-pale);}
+.sb-pt{width:38px;height:38px;border-radius:7px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:18px;}
+.sb-pm p{font-size:13px;font-weight:500;color:#222;}
+.sb-pm span{font-size:11px;color:var(--muted);}
+.sb-add{border:1.5px dashed var(--green);background:transparent;}
+.sb-info{margin:auto 0 0;padding:16px;}
+.sb-info-box{background:var(--green-pale);border:1px solid rgba(30,138,78,.25);border-radius:10px;padding:12px;}
+.sb-info-box p{font-size:12px;color:var(--green);font-weight:600;margin-bottom:4px;}
+.sb-info-box span{font-size:11px;color:#555;line-height:1.5;display:block;}
+
+/* CONTENT */
+.content{flex:1;overflow-y:auto;padding:28px 28px 100px;}
+.section-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;}
+.section-hdr h2{font-size:17px;font-weight:600;}
+.section-hdr h2 svg{width:18px;height:18px;vertical-align:-3px;margin-right:6px;}
+.see-all{font-size:12px;color:var(--green);font-weight:500;cursor:pointer;}
+
+/* ADD MUSIC */
+.add-music-area{
+  border:2px dashed #c0ddc8;
+  border-radius:14px;background:#fafff9;
+  padding:32px;text-align:center;margin-bottom:28px;
+  transition:border-color .2s,background .2s;cursor:pointer;
+}
+.add-music-area:hover{border-color:var(--green-light);background:#f0faf4;}
+.add-music-area.dragover{border-color:var(--green);background:#e8f7ee;}
+.add-icon{width:52px;height:52px;border-radius:50%;background:var(--green-pale);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;}
+.add-icon svg{width:26px;height:26px;stroke:var(--green);stroke-width:1.5;}
+.add-music-area h3{font-size:15px;font-weight:600;color:#333;margin-bottom:6px;}
+.add-music-area p{font-size:13px;color:var(--muted);}
+.add-music-area .btn-upload{
+  background:var(--green-light);color:#fff;border:none;
+  border-radius:24px;padding:9px 22px;font-size:13px;
+  font-family:var(--font);font-weight:500;cursor:pointer;
+  margin-top:16px;display:inline-block;transition:background .2s;
+}
+.add-music-area .btn-upload:hover{background:var(--green);}
+
+/* ADD FORM */
+.add-form-wrap{display:none;background:#fff;border:1px solid #e0e0d8;border-radius:14px;padding:24px;margin-bottom:28px;}
+.add-form-wrap.show{display:block;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.form-group{display:flex;flex-direction:column;gap:6px;}
+.form-group label{font-size:12px;font-weight:600;color:#555;text-transform:uppercase;letter-spacing:.5px;}
+.form-group input,.form-group select{
+  border:1px solid #ddd;border-radius:8px;
+  padding:9px 12px;font-size:13px;font-family:var(--font);
+  outline:none;transition:border-color .2s;
+}
+.form-group input:focus,.form-group select:focus{border-color:var(--green-light);}
+.form-btns{display:flex;gap:10px;margin-top:4px;}
+.btn-tambah{background:var(--green-light);color:#fff;border:none;border-radius:24px;padding:9px 22px;font-size:13px;font-family:var(--font);font-weight:500;cursor:pointer;}
+.btn-batal{background:transparent;color:#666;border:1px solid #ddd;border-radius:24px;padding:9px 20px;font-size:13px;font-family:var(--font);cursor:pointer;}
+
+/* MUSIC LIST */
+.music-list{display:flex;flex-direction:column;gap:6px;}
+.music-item{
+  display:flex;align-items:center;gap:14px;
+  padding:11px 14px;background:#fff;
+  border:1px solid #e8e8e0;border-radius:10px;
+  cursor:pointer;transition:border-color .15s,box-shadow .15s;
+  position:relative;
+}
+.music-item:hover{border-color:var(--green-light);box-shadow:0 2px 8px rgba(30,138,78,.08);}
+.music-item.playing{border-color:var(--green-light);background:#f5fff8;}
+.music-num{font-size:13px;font-weight:500;color:var(--muted);width:20px;text-align:center;flex-shrink:0;}
+.music-num.playing-num{color:var(--green-light);}
+.music-cover{
+  width:44px;height:44px;border-radius:8px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:21px;
+  position:relative;overflow:hidden;
+}
+.music-cover-overlay{
+  position:absolute;inset:0;background:rgba(0,0,0,.4);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .15s;border-radius:8px;
+}
+.music-cover-overlay svg{width:20px;height:20px;stroke:#fff;fill:none;}
+.music-item:hover .music-cover-overlay{opacity:1;}
+.music-item.playing .music-cover-overlay{opacity:1;background:rgba(30,138,78,.6);}
+.music-info{flex:1;min-width:0;}
+.music-info p{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.music-info span{font-size:11px;color:var(--muted);}
+.music-dur{font-size:12px;color:var(--muted);flex-shrink:0;}
+.music-like{
+  background:none;border:none;cursor:pointer;padding:4px;
+  color:#ccc;font-size:0;transition:color .2s;flex-shrink:0;
+}
+.music-like svg{width:17px;height:17px;stroke:#bbb;fill:none;transition:.2s;}
+.music-like.liked svg{stroke:var(--red);fill:var(--red);}
+.music-delete{
+  background:none;border:none;cursor:pointer;padding:4px;flex-shrink:0;
+  opacity:0;transition:opacity .15s;
+}
+.music-delete svg{width:15px;height:15px;stroke:#bbb;fill:none;}
+.music-item:hover .music-delete{opacity:1;}
+.music-delete:hover svg{stroke:var(--red);}
+
+/* EMPTY STATE */
+.empty-state{text-align:center;padding:40px 20px;color:var(--muted);}
+.empty-state svg{width:48px;height:48px;stroke:#ccc;margin-bottom:12px;}
+.empty-state p{font-size:14px;}
+
+/* PLAYLIST GRID */
+.playlist-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px;margin-bottom:28px;}
+.pl-card{
+  background:#fff;border:1px solid #e8e8e0;border-radius:12px;
+  padding:16px;cursor:pointer;text-align:center;transition:border-color .15s,transform .15s;
+}
+.pl-card:hover{border-color:var(--green-light);transform:translateY(-2px);}
+.pl-card .pl-emoji{font-size:34px;margin-bottom:10px;}
+.pl-card p{font-size:13px;font-weight:500;color:#222;}
+.pl-card span{font-size:11px;color:var(--muted);}
+
+/* PLAYER BAR */
+.player-bar{
+  position:fixed;bottom:0;left:0;right:0;
+  background:var(--black);height:78px;
+  display:flex;align-items:center;gap:0;
+  border-top:1px solid #2a2a2a;z-index:200;padding:0 24px;
+}
+.pb-info{display:flex;align-items:center;gap:12px;width:240px;flex-shrink:0;}
+.pb-thumb{width:48px;height:48px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:24px;}
+.pb-meta p{font-size:13px;font-weight:500;color:#fff;}
+.pb-meta span{font-size:11px;color:#666;}
+.pb-heart{background:none;border:none;cursor:pointer;padding:4px;margin-left:4px;}
+.pb-heart svg{width:16px;height:16px;stroke:#666;fill:none;transition:.2s;}
+.pb-heart.liked svg{stroke:var(--red);fill:var(--red);}
+
+.pb-controls{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;}
+.pb-btns{display:flex;align-items:center;gap:18px;}
+.pb-btn{background:none;border:none;cursor:pointer;padding:4px;color:#888;display:flex;align-items:center;justify-content:center;transition:color .15s;}
+.pb-btn svg{width:18px;height:18px;stroke:currentColor;fill:none;}
+.pb-btn:hover{color:#fff;}
+.pb-play{
+  width:38px;height:38px;border-radius:50%;
+  background:#fff;border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:background .15s;
+}
+.pb-play svg{width:15px;height:15px;stroke:#111;fill:#111;}
+.pb-play:hover{background:var(--green-light);}
+.pb-play:hover svg{stroke:#fff;fill:#fff;}
+.pb-progress{display:flex;align-items:center;gap:10px;width:100%;}
+.pb-time{font-size:11px;color:#666;min-width:34px;}
+.pb-time.right{text-align:right;}
+.progress-track{flex:1;height:3px;background:#333;border-radius:2px;cursor:pointer;position:relative;}
+.progress-filled{height:100%;background:var(--green-light);border-radius:2px;transition:width .1s linear;}
+.progress-dot{width:11px;height:11px;border-radius:50%;background:#fff;position:absolute;top:50%;transform:translate(-50%,-50%);transition:left .1s linear;}
+
+.pb-vol{display:flex;align-items:center;gap:8px;width:140px;flex-shrink:0;}
+.pb-vol svg{width:16px;height:16px;stroke:#888;flex-shrink:0;}
+.vol-track{flex:1;height:3px;background:#333;border-radius:2px;cursor:pointer;position:relative;}
+.vol-filled{height:100%;background:#888;border-radius:2px;width:70%;}
+
+.pb-flag{display:flex;align-items:center;gap:8px;margin-left:16px;background:rgba(30,138,78,.12);border:1px solid rgba(45,166,95,.3);border-radius:20px;padding:5px 14px;flex-shrink:0;}
+.pb-flag span{font-size:11px;color:var(--green-light);font-weight:500;}
+
+/* TOAST */
+.toast{
+  position:fixed;top:80px;right:24px;
+  background:var(--black2);color:#fff;
+  padding:12px 20px;border-radius:10px;
+  font-size:13px;font-weight:500;
+  transform:translateY(-10px);opacity:0;
+  transition:all .3s;z-index:999;
+  border-left:3px solid var(--green-light);
+  pointer-events:none;
+}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* EQUALIZER ANIMATION */
+.eq{display:flex;align-items:flex-end;gap:2px;height:16px;}
+.eq-bar{width:3px;background:var(--green-light);border-radius:1px;animation:eq-anim 0.6s ease-in-out infinite alternate;}
+.eq-bar:nth-child(1){height:6px;animation-delay:0s;}
+.eq-bar:nth-child(2){height:12px;animation-delay:0.15s;}
+.eq-bar:nth-child(3){height:8px;animation-delay:0.3s;}
+.eq-bar:nth-child(4){height:14px;animation-delay:0.1s;}
+@keyframes eq-anim{to{height:4px;}}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .sidebar{display:none;}
+  .palestine-badge{display:none;}
+  .hero h1{font-size:24px;}
+  .form-row{grid-template-columns:1fr;}
+  .pb-vol,.pb-flag{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">
+    <div class="flag-mini">
+      <div class="s s1"></div><div class="s s2"></div><div class="s s3"></div>
+      <div class="tri"></div>
+    </div>
+    <span class="logo-name">Huriyya<span>Sound</span></span>
+  </div>
+  <div class="nav-search">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input type="text" placeholder="Cari lagu, artis, atau genre..." id="searchInput" oninput="filterMusic()">
+  </div>
+  <div class="nav-actions">
+    <span class="nav-link">Jelajahi</span>
+    <span class="nav-link">Radio</span>
+    <button class="btn-masuk">Masuk</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-stripes"><div class="hs-b"></div><div class="hs-w"></div><div class="hs-g"></div></div>
+  <div class="hero-bg-text">حرية</div>
+  <div class="hero-tag">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7ed4a4" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    <span>Musik Untuk Kebebasan &nbsp;🇵🇸</span>
+  </div>
+  <h1>Dengarkan Musikmu,<br><em>Suarakan Kebebasan</em></h1>
+  <p>Tambahkan musik favorit kamu dan putar kapan saja. Platform ini hadir dengan semangat solidaritas — sebagian pendapatan kami disumbangkan untuk bantuan kemanusiaan Palestina.</p>
+  <div class="hero-btns">
+    <button class="btn-hero-primary" onclick="showAddForm()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      Tambah Musik
+    </button>
+    <button class="btn-hero-secondary" onclick="scrollToMusic()">Lihat Koleksi</button>
+  </div>
+  <div class="palestine-badge">
+    <div class="flag-large">
+      <div class="fl-s fl-s1"></div><div class="fl-s fl-s2"></div><div class="fl-s fl-s3"></div>
+      <div class="fl-tri"></div>
+    </div>
+    <span>🇵🇸 Free Palestine</span>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main-wrap">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-inner">
+      <div class="sb-section">
+        <div class="sb-title">Menu</div>
+        <div class="sb-item active">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Beranda
+        </div>
+        <div class="sb-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          Jelajahi
+        </div>
+        <div class="sb-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          Musik Saya
+        </div>
+        <div class="sb-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          Favorit
+        </div>
+      </div>
+      <div class="sb-section">
+        <div class="sb-title">Playlist</div>
+        <div class="sb-playlist">
+          <div class="sb-pt" style="background:#d6f0e0;">🕊️</div>
+          <div class="sb-pm"><p>Melodi Damai</p><span>0 lagu</span></div>
+        </div>
+        <div class="sb-playlist">
+          <div class="sb-pt" style="background:#fde8e6;">🎸</div>
+          <div class="sb-pm"><p>Semangat Pagi</p><span>0 lagu</span></div>
+        </div>
+        <div class="sb-playlist">
+          <div class="sb-pt" style="background:#fef3d4;">🌙</div>
+          <div class="sb-pm"><p>Malam Tenang</p><span>0 lagu</span></div>
+        </div>
+        <div class="sb-playlist" onclick="showAddForm()">
+          <div class="sb-pt sb-add">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </div>
+          <div class="sb-pm"><p style="color:var(--green)">Tambah Musik</p><span>Klik di sini</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="sb-info">
+      <div class="sb-info-box">
+        <p>🇵🇸 Mendukung Palestina</p>
+        <span>Sebagian pendapatan platform ini disumbangkan untuk bantuan kemanusiaan rakyat Palestina.</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- CONTENT -->
+  <div class="content" id="mainContent">
+
+    <!-- ADD MUSIC AREA -->
+    <div id="addMusicArea" class="add-music-area"
+      onclick="showAddForm()"
+      ondragover="handleDragOver(event)"
+      ondrop="handleDrop(event)"
+      ondragleave="handleDragLeave(event)">
+      <div class="add-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      </div>
+      <h3>Tambahkan Musik Kamu</h3>
+      <p>Klik untuk menambah lagu, atau drag & drop file audio ke sini<br>Format: MP3, WAV, OGG, M4A</p>
+      <button class="btn-upload" onclick="event.stopPropagation();showAddForm()">
+        + Tambah Lagu
+      </button>
+    </div>
+
+    <!-- ADD FORM -->
+    <div id="addForm" class="add-form-wrap">
+      <h3 style="font-size:15px;font-weight:600;margin-bottom:16px;color:#222;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" style="vertical-align:-2px;margin-right:6px"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        Tambah Lagu Baru
+      </h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Judul Lagu *</label>
+          <input type="text" id="inputJudul" placeholder="contoh: Bohemian Rhapsody">
+        </div>
+        <div class="form-group">
+          <label>Nama Artis *</label>
+          <input type="text" id="inputArtis" placeholder="contoh: Queen">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Genre</label>
+          <select id="inputGenre">
+            <option value="">Pilih Genre</option>
+            <option>Pop</option>
+            <option>Rock</option>
+            <option>Jazz</option>
+            <option>R&B / Soul</option>
+            <option>Hip-Hop</option>
+            <option>Klasik</option>
+            <option>Elektronik</option>
+            <option>Folk / Acoustic</option>
+            <option>Religi / Nasyid</option>
+            <option>Dangdut</option>
+            <option>Indie</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Durasi (contoh: 3:45)</label>
+          <input type="text" id="inputDurasi" placeholder="0:00">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>URL / Link Lagu (opsional)</label>
+          <input type="url" id="inputUrl" placeholder="https://...">
+        </div>
+        <div class="form-group">
+          <label>Emoji Cover</label>
+          <input type="text" id="inputEmoji" placeholder="🎵" maxlength="2" style="font-size:22px;text-align:center;">
+        </div>
+      </div>
+      <div class="form-btns">
+        <button class="btn-tambah" onclick="addSong()">Tambah Lagu</button>
+        <button class="btn-batal" onclick="hideAddForm()">Batal</button>
+      </div>
+    </div>
+
+    <!-- MUSIC LIST -->
+    <div id="musicSection">
+      <div class="section-hdr">
+        <h2>
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          Koleksi Musikku
+          <span id="songCount" style="font-size:13px;color:var(--muted);font-weight:400;margin-left:6px;">(0 lagu)</span>
+        </h2>
+      </div>
+      <div class="music-list" id="musicList">
+        <div class="empty-state" id="emptyState">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <p>Belum ada lagu. Klik <strong>"Tambah Lagu"</strong> di atas untuk mulai!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLAYLIST SECTION -->
+    <div style="margin-top:36px;">
+      <div class="section-hdr">
+        <h2>
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          Playlist Tersedia
+        </h2>
+      </div>
+      <div class="playlist-grid">
+        <div class="pl-card"><div class="pl-emoji">🕊️</div><p>Melodi Damai</p><span>Tambah lagu</span></div>
+        <div class="pl-card"><div class="pl-emoji">🌿</div><p>Alam & Jiwa</p><span>Tambah lagu</span></div>
+        <div class="pl-card"><div class="pl-emoji">🎸</div><p>Semangat Pagi</p><span>Tambah lagu</span></div>
+        <div class="pl-card"><div class="pl-emoji">🌙</div><p>Malam Tenang</p><span>Tambah lagu</span></div>
+        <div class="pl-card" onclick="showAddForm()" style="border:1.5px dashed #c0ddc8;background:#fafff9;">
+          <div class="pl-emoji" style="font-size:28px;">➕</div>
+          <p style="color:var(--green)">Buat Playlist</p>
+          <span>Playlist baru</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- PLAYER BAR -->
+<div class="player-bar" id="playerBar">
+  <div class="pb-info">
+    <div class="pb-thumb" id="pbThumb" style="background:#d6f0e0;">🎵</div>
+    <div class="pb-meta">
+      <p id="pbTitle">Pilih Lagu</p>
+      <span id="pbArtist">— HuriyyaSound</span>
+    </div>
+    <button class="pb-heart" id="pbHeart" onclick="togglePlayerHeart()">
+      <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    </button>
+  </div>
+
+  <div class="pb-controls">
+    <div class="pb-btns">
+      <button class="pb-btn" onclick="shuffleSongs()" title="Acak">
+        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>
+      </button>
+      <button class="pb-btn" onclick="prevSong()" title="Sebelumnya">
+        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+      </button>
+      <button class="pb-play" id="mainPlayBtn" onclick="togglePlay()">
+        <svg id="mainPlayIcon" viewBox="0 0 24 24" stroke-width="0"><polygon points="5 3 19 12 5 21 5 3" fill="#111"/></svg>
+      </button>
+      <button class="pb-btn" onclick="nextSong()" title="Berikutnya">
+        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+      </button>
+      <button class="pb-btn" title="Ulangi">
+        <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+      </button>
+    </div>
+    <div class="pb-progress">
+      <span class="pb-time" id="curTime">0:00</span>
+      <div class="progress-track" onclick="seekTo(event)" id="progressTrack">
+        <div class="progress-filled" id="progressFilled" style="width:0%"></div>
+        <div class="progress-dot" id="progressDot" style="left:0%"></div>
+      </div>
+      <span class="pb-time right" id="totalTime">0:00</span>
+    </div>
+  </div>
+
+  <div class="pb-vol">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+    <div class="vol-track" onclick="setVolume(event)" id="volTrack">
+      <div class="vol-filled" id="volFilled"></div>
+    </div>
+  </div>
+  <div class="pb-flag">
+    <span>🇵🇸</span>
+    <span>Free Palestine</span>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// STATE
+let songs = JSON.parse(localStorage.getItem('hs_songs') || '[]');
+let currentIdx = -1;
+let isPlaying = false;
+let progress = 0;
+let progressInterval = null;
+let bgAudio = null;
+let volume = 0.7;
+
+const COLORS = ['#d6f0e0','#fde8e6','#fef3d4','#d4edf7','#ede8f7','#fef0e0'];
+const DEFAULT_EMOJI = ['🎵','🎶','🎸','🎹','🎺','🎷','🥁','🎼','🎤','🌿','🕊️','🌙','⭐','🌊','🔥'];
+
+function saveData(){localStorage.setItem('hs_songs',JSON.stringify(songs));}
+function randItem(arr){return arr[Math.floor(Math.random()*arr.length)];}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+// FORM
+function showAddForm(){
+  document.getElementById('addForm').classList.add('show');
+  document.getElementById('addMusicArea').style.display='none';
+  document.getElementById('inputJudul').focus();
+}
+function hideAddForm(){
+  document.getElementById('addForm').classList.remove('show');
+  document.getElementById('addMusicArea').style.display='block';
+  clearForm();
+}
+function clearForm(){
+  ['inputJudul','inputArtis','inputGenre','inputDurasi','inputUrl','inputEmoji'].forEach(id=>{
+    document.getElementById(id).value='';
+  });
+}
+function scrollToMusic(){
+  document.getElementById('musicSection').scrollIntoView({behavior:'smooth'});
+}
+
+// ADD SONG
+function addSong(){
+  const judul=document.getElementById('inputJudul').value.trim();
+  const artis=document.getElementById('inputArtis').value.trim();
+  if(!judul){showToast('⚠️ Judul lagu tidak boleh kosong!');return;}
+  if(!artis){showToast('⚠️ Nama artis tidak boleh kosong!');return;}
+  const genre=document.getElementById('inputGenre').value;
+  const durasi=document.getElementById('inputDurasi').value.trim()||'--:--';
+  const url=document.getElementById('inputUrl').value.trim();
+  const emoji=document.getElementById('inputEmoji').value.trim()||randItem(DEFAULT_EMOJI);
+  const song={
+    id:Date.now(),
+    judul,artis,genre,durasi,url,emoji,
+    color:randItem(COLORS),
+    liked:false
+  };
+  songs.push(song);
+  saveData();
+  renderSongs();
+  hideAddForm();
+  showToast('✅ "'+judul+'" berhasil ditambahkan!');
+}
+
+// DRAG & DROP
+function handleDragOver(e){e.preventDefault();e.currentTarget.classList.add('dragover');}
+function handleDragLeave(e){e.currentTarget.classList.remove('dragover');}
+function handleDrop(e){
+  e.preventDefault();e.currentTarget.classList.remove('dragover');
+  const files=[...e.dataTransfer.files].filter(f=>f.type.startsWith('audio/'));
+  if(!files.length){showToast('⚠️ Hanya file audio yang diterima!');return;}
+  files.forEach(f=>{
+    const name=f.name.replace(/\.[^.]+$/,'');
+    const url=URL.createObjectURL(f);
+    songs.push({id:Date.now()+Math.random(),judul:name,artis:'Artis Tidak Diketahui',genre:'',durasi:'--:--',url,emoji:randItem(DEFAULT_EMOJI),color:randItem(COLORS),liked:false});
+  });
+  saveData();renderSongs();
+  showToast('🎵 '+files.length+' lagu berhasil ditambahkan!');
+}
+
+// RENDER
+function renderSongs(list){
+  const arr=list||songs;
+  const ml=document.getElementById('musicList');
+  const empty=document.getElementById('emptyState');
+  const count=document.getElementById('songCount');
+  count.textContent='('+songs.length+' lagu)';
+  if(!arr.length){
+    empty.style.display='block';
+    const existing=ml.querySelectorAll('.music-item');
+    existing.forEach(e=>e.remove());
+    return;
+  }
+  empty.style.display='none';
+  ml.querySelectorAll('.music-item').forEach(e=>e.remove());
+  arr.forEach((song,i)=>{
+    const idx=songs.indexOf(song);
+    const div=document.createElement('div');
+    div.className='music-item'+(currentIdx===idx?' playing':'');
+    div.id='song-'+song.id;
+    div.innerHTML=`
+      <span class="music-num ${currentIdx===idx?'playing-num':''}">${currentIdx===idx?'<div class="eq"><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div></div>':i+1}</span>
+      <div class="music-cover" style="background:${song.color}">
+        ${song.emoji}
+        <div class="music-cover-overlay">
+          <svg viewBox="0 0 24 24" stroke-width="0"><polygon points="5 3 19 12 5 21 5 3" fill="white"/></svg>
+        </div>
+      </div>
+      <div class="music-info">
+        <p>${song.judul}</p>
+        <span>${song.artis}${song.genre?' · '+song.genre:''}</span>
+      </div>
+      <span class="music-dur">${song.durasi}</span>
+      <button class="music-like ${song.liked?'liked':''}" onclick="event.stopPropagation();toggleLike(${idx})" aria-label="Sukai">
+        <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      </button>
+      <button class="music-delete" onclick="event.stopPropagation();deleteSong(${idx})" aria-label="Hapus">
+        <svg viewBox="0 0 24 24" stroke-width="1.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+      </button>
+    `;
+    div.onclick=()=>playSong(idx);
+    ml.appendChild(div);
+  });
+}
+
+// LIKE & DELETE
+function toggleLike(idx){
+  songs[idx].liked=!songs[idx].liked;
+  saveData();renderSongs();
+  if(currentIdx===idx){
+    const hb=document.getElementById('pbHeart');
+    hb.className=songs[idx].liked?'pb-heart liked':'pb-heart';
+  }
+}
+function deleteSong(idx){
+  const name=songs[idx].judul;
+  if(currentIdx===idx){stopSong();}
+  songs.splice(idx,1);
+  if(currentIdx>idx)currentIdx--;
+  else if(currentIdx===idx)currentIdx=-1;
+  saveData();renderSongs();
+  showToast('🗑️ "'+name+'" dihapus dari koleksi.');
+}
+
+// PLAYER
+function playSong(idx){
+  currentIdx=idx;
+  const s=songs[idx];
+  document.getElementById('pbTitle').textContent=s.judul;
+  document.getElementById('pbArtist').textContent=s.artis+(s.genre?' · '+s.genre:'');
+  document.getElementById('pbThumb').textContent=s.emoji;
+  document.getElementById('pbThumb').style.background=s.color;
+  document.getElementById('pbHeart').className=s.liked?'pb-heart liked':'pb-heart';
+
+  // Parse duration
+  let totalSec=180;
+  if(s.durasi&&s.durasi!=='--:--'){
+    const p=s.durasi.split(':');
+    if(p.length===2)totalSec=parseInt(p[0])*60+parseInt(p[1]);
+  }
+  document.getElementById('totalTime').textContent=s.durasi||'--:--';
+
+  if(bgAudio){bgAudio.pause();}
+  if(s.url&&(s.url.startsWith('blob:')||s.url.startsWith('http'))){
+    bgAudio=new Audio(s.url);
+    bgAudio.volume=volume;
+    bgAudio.play().catch(()=>{});
+    bgAudio.ontimeupdate=()=>{
+      if(!bgAudio.duration)return;
+      const pct=(bgAudio.currentTime/bgAudio.duration)*100;
+      setProgressUI(pct);
+      const m=Math.floor(bgAudio.currentTime/60);
+      const sc=Math.floor(bgAudio.currentTime%60).toString().padStart(2,'0');
+      document.getElementById('curTime').textContent=m+':'+sc;
+    };
+    bgAudio.onended=()=>nextSong();
+  } else {
+    // simulate progress
+    if(progressInterval)clearInterval(progressInterval);
+    progress=0;
+    progressInterval=setInterval(()=>{
+      progress+=100/(totalSec*10);
+      if(progress>=100){progress=0;nextSong();return;}
+      setProgressUI(progress);
+      const cur=Math.round((progress/100)*totalSec);
+      const m=Math.floor(cur/60);const sc=(cur%60).toString().padStart(2,'0');
+      document.getElementById('curTime').textContent=m+':'+sc;
+    },100);
+  }
+
+  isPlaying=true;setPlayIcon();renderSongs();
+}
+
+function setProgressUI(pct){
+  document.getElementById('progressFilled').style.width=pct+'%';
+  document.getElementById('progressDot').style.left=pct+'%';
+}
+
+function togglePlay(){
+  if(currentIdx===-1&&songs.length>0){playSong(0);return;}
+  if(currentIdx===-1)return;
+  isPlaying=!isPlaying;
+  setPlayIcon();
+  if(bgAudio){isPlaying?bgAudio.play():bgAudio.pause();}
+  if(!bgAudio){
+    if(!isPlaying&&progressInterval){clearInterval(progressInterval);progressInterval=null;}
+    else if(isPlaying){playSong(currentIdx);}
+  }
+}
+
+function setPlayIcon(){
+  const icon=document.getElementById('mainPlayIcon');
+  if(isPlaying){
+    icon.innerHTML='<rect x="6" y="4" width="4" height="16" fill="#111"/><rect x="14" y="4" width="4" height="16" fill="#111"/>';
+  } else {
+    icon.innerHTML='<polygon points="5 3 19 12 5 21 5 3" fill="#111"/>';
+  }
+}
+
+function stopSong(){
+  isPlaying=false;setPlayIcon();
+  if(bgAudio){bgAudio.pause();}
+  if(progressInterval){clearInterval(progressInterval);progressInterval=null;}
+  progress=0;setProgressUI(0);
+  document.getElementById('curTime').textContent='0:00';
+}
+
+function nextSong(){
+  if(!songs.length)return;
+  const next=(currentIdx+1)%songs.length;
+  playSong(next);
+}
+function prevSong(){
+  if(!songs.length)return;
+  const prev=(currentIdx-1+songs.length)%songs.length;
+  playSong(prev);
+}
+function shuffleSongs(){
+  if(!songs.length)return;
+  const r=Math.floor(Math.random()*songs.length);
+  playSong(r);
+  showToast('🔀 Memutar lagu acak!');
+}
+function togglePlayerHeart(){
+  if(currentIdx===-1)return;
+  toggleLike(currentIdx);
+}
+function seekTo(e){
+  const t=document.getElementById('progressTrack');
+  const r=t.getBoundingClientRect();
+  const pct=Math.max(0,Math.min(100,((e.clientX-r.left)/r.width)*100));
+  setProgressUI(pct);
+  if(bgAudio&&bgAudio.duration){bgAudio.currentTime=(pct/100)*bgAudio.duration;}
+}
+function setVolume(e){
+  const t=document.getElementById('volTrack');
+  const r=t.getBoundingClientRect();
+  volume=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));
+  document.getElementById('volFilled').style.width=(volume*100)+'%';
+  if(bgAudio)bgAudio.volume=volume;
+}
+
+// SEARCH
+function filterMusic(){
+  const q=document.getElementById('searchInput').value.toLowerCase();
+  if(!q){renderSongs();return;}
+  const filtered=songs.filter(s=>s.judul.toLowerCase().includes(q)||s.artis.toLowerCase().includes(q)||(s.genre||'').toLowerCase().includes(q));
+  renderSongs(filtered);
+}
+
+// ENTER KEY
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT')return;
+  if(e.code==='Space'){e.preventDefault();togglePlay();}
+  if(e.code==='ArrowRight')nextSong();
+  if(e.code==='ArrowLeft')prevSong();
+});
+
+// INIT
+renderSongs();
+</script>
+</body>
+</html>
